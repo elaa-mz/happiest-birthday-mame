@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Happy Birthday, Mame! ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+  --bg1:#f1f9ff;--bg2:#d9edff;--card:#ffffff;--ink:#274a78;--soft:#456f9f;--accent:#3d8fe0;--deep:#2f6db5;--pale:#a9d0f5;--shadow:rgba(90,155,224,.22);
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Quicksand","Nunito","Trebuchet MS",sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--bg1),var(--bg2));min-height:100vh;overflow-x:hidden;text-align:center}
+h1,h2{font-family:"Pacifico","Comic Sans MS",cursive;font-weight:400;margin:0}
+section{max-width:640px;margin:0 auto;padding:36px 20px;position:relative}
+.sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.star{position:absolute;color:var(--accent);opacity:.5;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.1;transform:scale(.7)}}
+.balloon{position:absolute;bottom:-120px;width:44px;height:56px;border-radius:50% 50% 48% 48%;opacity:.75;animation:rise linear infinite}
+.balloon:after{content:"";position:absolute;left:50%;top:100%;width:1px;height:50px;background:var(--soft)}
+@keyframes rise{to{transform:translateY(-130vh) rotate(8deg)}}
+main{position:relative;z-index:1}
+.hero h1{font-size:clamp(2.2rem,9vw,3.4rem);color:var(--deep);line-height:1.15;margin-top:8px}
+.date{display:inline-block;margin-top:10px;background:var(--card);padding:6px 16px;border-radius:99px;box-shadow:0 4px 12px var(--shadow);font-weight:700;color:var(--accent)}
+.pup{width:min(280px,70vw);margin:10px auto 0;display:block;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.tail{transform-origin:60px 150px;animation:wag .6s ease-in-out infinite alternate}
+@keyframes wag{to{transform:rotate(-18deg)}}
+.sub{color:var(--soft);font-size:1.1rem;margin:14px auto 0;max-width:420px}
+button{font:inherit;cursor:pointer;border:0}
+.btn{background:var(--accent);color:#fff;font-weight:700;padding:14px 26px;border-radius:99px;box-shadow:0 6px 0 var(--deep);margin-top:18px;font-size:1.05rem;transition:transform .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--deep)}
+.letter{background:var(--card);border-radius:22px;padding:28px 24px;box-shadow:0 10px 30px var(--shadow);text-align:left;line-height:1.75;font-size:1.1rem;color:#1f3f6b;display:none;margin-top:22px;border:3px dashed var(--pale)}
+.letter.open{display:block;animation:pop .6s ease}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.96)}}
+.letter .sig{font-family:"Pacifico",cursive;color:var(--accent);font-size:1.3rem;text-align:right;margin-top:14px}
+h2{font-size:1.9rem;color:var(--deep);margin-bottom:6px}
+.cake{width:200px;max-width:60vw;margin:12px auto 0;display:block;cursor:pointer}
+.flame{transform-origin:100px 40px;animation:fl .4s ease-in-out infinite alternate}
+@keyframes fl{to{transform:scale(1.15,.9)}}
+.out .flame{display:none}
+.hint{color:var(--soft);font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+.reason{background:var(--card);border-radius:18px;padding:18px 10px;min-height:96px;box-shadow:0 5px 14px var(--shadow);color:var(--deep);font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1.35;transition:transform .2s}
+.reason:hover{transform:rotate(-2deg) scale(1.03)}
+.reason.flip{background:var(--accent);color:#fff}
+footer{padding:30px 20px 60px;color:var(--soft);position:relative;z-index:1}
+footer .big{font-family:"Pacifico",cursive;font-size:1.6rem;color:var(--deep);margin-bottom:6px}
+.heart{position:fixed;z-index:5;pointer-events:none;font-size:22px;animation:fly 1.8s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),-260px) scale(1.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.polas{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:18px}
+.pola{background:#fff;padding:10px 10px 16px;border-radius:6px;box-shadow:0 8px 20px var(--shadow);transform:rotate(-2deg);transition:transform .2s;color:var(--deep);font-weight:700}
+.pola:nth-child(even){transform:rotate(2.5deg)}.pola:hover{transform:rotate(0) scale(1.04)}
+.pola .ph{aspect-ratio:1;border-radius:4px;background:linear-gradient(135deg,#d9edff,#bfe0fb);display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:2.4rem;overflow:hidden}
+.pola .ph small{font-size:.75rem;color:var(--soft);margin-top:4px;font-weight:600}
+.pola img{width:100%;height:100%;object-fit:cover}
+.pola .cap{margin-top:10px;font-family:"Pacifico",cursive;font-weight:400;font-size:1.05rem}
+.modal{position:fixed;inset:0;background:rgba(120,170,225,.55);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.modal.show{display:flex}
+.mbox{background:#fff;max-width:420px;width:100%;border-radius:24px;padding:22px;box-shadow:0 20px 50px rgba(60,110,170,.35);animation:pop .4s ease;max-height:90vh;overflow:auto}
+.mbox .ph{aspect-ratio:1;border-radius:14px;background:linear-gradient(135deg,#d9edff,#bfe0fb);display:flex;align-items:center;justify-content:center;font-size:4rem;overflow:hidden;margin-bottom:14px}
+.mbox img{width:100%;height:100%;object-fit:cover}
+.mbox h3{font-family:"Pacifico",cursive;font-weight:400;color:var(--accent);margin:0 0 8px;font-size:1.5rem}
+.mbox p{margin:0 0 14px;line-height:1.7;color:var(--ink);text-align:left}
+.dogs{font-size:1.8rem;letter-spacing:6px;margin-top:10px}
+.fheart{position:absolute;bottom:-60px;opacity:.8;animation:rise linear infinite,sway 4s ease-in-out infinite alternate}
+@keyframes sway{from{margin-left:-14px}to{margin-left:14px}}
+.letter p{margin:0 0 14px}
+.letter p:first-child{font-family:"Pacifico",cursive;font-size:1.5rem;color:var(--accent)}
+.letter{background:linear-gradient(180deg,#fff,#f4faff)}
+.reveal{opacity:0;transform:translateY(24px);transition:all .8s ease}.reveal.in{opacity:1;transform:none}
+h1{text-shadow:none}
+.hero h1{background:linear-gradient(90deg,#2f6db5,#4a9be8,#2f6db5);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.tip{display:inline-block;background:#fff;color:var(--deep);border:2px dashed var(--accent);border-radius:16px;padding:8px 14px;font-weight:700;font-size:.95rem;margin-top:14px;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(-4px)}}
+.tap{display:inline-block;margin-top:8px;font-size:.8rem;font-weight:700;color:#fff;background:var(--accent);padding:3px 10px;border-radius:99px;animation:nudge 1.4s ease-in-out infinite}
+.pulse{animation:pls 1.5s ease-in-out infinite}
+@keyframes pls{0%,100%{box-shadow:0 6px 0 var(--deep),0 0 0 0 rgba(61,143,224,.55)}50%{box-shadow:0 6px 0 var(--deep),0 0 0 14px rgba(61,143,224,0)}}
+.hint{font-size:1.02rem;font-weight:600}
+.mbox .ph.has{aspect-ratio:auto;background:none;display:block}.mbox .ph.has img{border-radius:14px;max-height:55vh;object-fit:contain}
+</style>
+</head>
+<body>
+<div class="sky" id="sky"></div>
+<main>
+<section class="hero">
+  <svg class="pup" viewBox="0 0 280 270" role="img" aria-label="A cute white pup sitting on a blue doghouse">
+    <polygon points="30,150 140,70 250,150" fill="#5a9be0"/>
+    <rect x="50" y="150" width="180" height="100" rx="6" fill="#6aaae8"/>
+    <path d="M110 250v-50a30 30 0 0 1 60 0v50z" fill="#4a78b0"/>
+    <rect x="60" y="238" width="160" height="12" rx="6" fill="#6bb3f0"/>
+    <g class="tail"><ellipse cx="86" cy="118" rx="9" ry="16" fill="#fff" stroke="#4a78b0" stroke-width="3" transform="rotate(-35 86 118)"/></g>
+    <ellipse cx="140" cy="118" rx="38" ry="30" fill="#fff" stroke="#4a78b0" stroke-width="3"/>
+    <ellipse cx="140" cy="68" rx="40" ry="32" fill="#fff" stroke="#4a78b0" stroke-width="3"/>
+    <ellipse cx="104" cy="74" rx="12" ry="26" fill="#4a78b0" transform="rotate(14 104 74)"/>
+    <ellipse cx="176" cy="74" rx="12" ry="26" fill="#4a78b0" transform="rotate(-14 176 74)"/>
+    <circle cx="128" cy="64" r="4" fill="#4a78b0"/><circle cx="152" cy="64" r="4" fill="#4a78b0"/>
+    <ellipse cx="140" cy="80" rx="9" ry="6" fill="#4a78b0"/>
+    <path d="M132 90q8 7 16 0" fill="none" stroke="#4a78b0" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="120" cy="78" r="5" fill="#a9d0f5" opacity=".8"/><circle cx="160" cy="78" r="5" fill="#a9d0f5" opacity=".8"/>
+    <polygon points="125,40 140,6 155,40" fill="#6bb3f0" stroke="#4a78b0" stroke-width="3"/>
+    <circle cx="140" cy="6" r="5" fill="#fff" stroke="#4a78b0" stroke-width="2"/>
+    <path d="M178 110q24-6 30-34" fill="none" stroke="#4a78b0" stroke-width="3" stroke-linecap="round"/>
+    <path d="M208 76C208 40 250 40 250 14" fill="none" stroke="#6f93bd" stroke-width="2"/>
+  </svg>
+  <h1>Happiest Birthday,<br>Mame! ❤️</h1>
+  <div class="date">December 13, 2026</div>
+  <p class="sub">Even if I can't be there with you today, I made this little space just for you.</p>
+  <div class="tip">👆 Tap the buttons, photos &amp; cards. May surprise hihi 😝</div>
+
+  <button class="btn pulse" id="openBtn">💌 TAP HERE to open your letter 👆</button>
+  <div class="letter" id="letter">
+    <p>Dear Mame,</p>
+    <p>To the most genuine, compassionate, generous, hardworking, patient, strong, caring, loving, and selfless mom, happiest birthday! I may not be by your side today to celebrate your birthday, but know that I'm celebrating you here in Baguio hehe. 🫶🏻 </p>
+    <p>First of all, I want to say thank you for everything. Thank you for everything you've done for us, especially for all your hard work and sacrifices just so we can live a happy and comfortable life. Thank you for all the lessons you've taught us. Thank you for everything you provide for us, both our needs and wants, just to make us happy. I hope you know how much I appreciate all of those, especially the little things you do for us—yung mga niluluto mong baon para sa amin, your good mornings, yung pagtatanong sa amin kung nakakain na kami at kung nakauwi na kami, at lalong-lalo na yung pangangamusta mo sa amin. Those things may seem simple, but they mean so much to me, and I'm genuinely thankful for all of them.</p>
+    <p>I know that being a mother isn't always easy, and I know there are probably so many things you've had to set aside or sacrifice just to put us first. Maybe there are times when you get tired, stressed, or have your own worries, but you still find ways to take care of us and make sure we're okay. I hope you know that we don't take those things for granted. Even if I don't always say it, I see you, Mame. I see how hard you work, how much you sacrifice, and all the love you put into everything you do for our family. I hope you also remember to take care of yourself and give yourself the same love and kindness you so freely give to everyone else.</p>
+    <p>I'm sorry po for all my mistakes. I'm sorry if minsan nagiging pasaway ako and nasosobrahan sa kulit or ingay. I'm sorry if there are times na nadidisappoint ko po kayo or nakakagawa ako ng mga bagay na ikinalulungkot or ikinatatampo niyo. Babawi po ako sa mga shortcomings ko. I'll continue to work on myself, be better, and do my best to make you proud.</p>
+    <p>Everything I am—my kindness, my strength, and even the way I care for the people I love—I learned from watching you. You never asked for anything in return, yet you just kept giving, and giving, and giving. I hope you know how much you inspire the people around you, especially me. I've learned so much from you, and I promise to carry those lessons with me as I grow older.</p>
+    <p>Now that I'm growing up and slowly learning to navigate life on my own, I realize just how much of the person I am today is because of you. There are so many things I probably didn't understand when I was younger, but I appreciate them more now. I may not always say it or show it, but I hope you know that I carry a lot of what you've taught me wherever I go. Even when I'm away from home, a part of you will always be with me in the way I treat people, the decisions I make, and the person I continue to become. I know I still have so much to learn and so much growing up to do, but I hope that as I go through life, I become someone who makes you just as proud as I am to call you my mom.</p>
+    <p>I want you to know that I'm really, really thankful to have you as my mom and to be your daughter. Thank you for raising me and Ate Nia so well. Thank you for helping shape us into the people we are today. Thank you for simply existing and for being our mother. You are truly one of the greatest blessings in our lives, and I hope you never forget that.</p>
+    <p>I pray that life becomes kinder to you, Mame. I hope you get more reasons to smile, more moments to rest, and more opportunities to do the things that make you happy. I hope you get to experience all the beautiful things life has to offer because you deserve so much more than I could ever put into words. I wish you good health, genuine happiness, and many, many more birthdays with us. And someday, I hope I can give back to you, not because I owe you anything, but because I genuinely want to make you feel as loved and cared for as you've always made us feel.</p>
+    <p>Again, happy, happy birthday, Mamee! Enjoy your special dayyy. I miss you so much, and I love you from my first heartbeat to my last. ❤️</p>
+    <div class="sig">Love, </div>
+    <div class="sig">Your favorite bunso 💜</div>
+  </div>
+</section>
+
+<section>
+  <h2>Us 📸</h2>
+  <p class="hint">👆 Tap each photooo 😁</p>
+  <div class="polas" id="polas"></div>
+</section>
+
+<section>
+  <h2>Make a wish!</h2>
+  <p class="hint" id="cakeHint">👆 Tap the cake to blow out the candle 🕯️</p>
+  <svg class="cake" id="cake" viewBox="0 0 200 180" role="button" aria-label="Birthday cake, tap to blow out the candle">
+    <g class="flame"><path d="M100 8c10 14 8 24 0 26-8-2-10-12 0-26z" fill="#ffd36b" stroke="#f0a030" stroke-width="2"/></g>
+    <rect x="96" y="32" width="8" height="26" rx="3" fill="#a9d0f5"/>
+    <rect x="30" y="58" width="140" height="44" rx="12" fill="#cfe6fb" stroke="#5a9be0" stroke-width="3"/>
+    <path d="M30 76q14 14 28 0t28 0 28 0 28 0 28 0" fill="none" stroke="#6bb3f0" stroke-width="5"/>
+    <rect x="14" y="102" width="172" height="52" rx="12" fill="#6aaae8" stroke="#5a9be0" stroke-width="3"/>
+    <path d="M14 122q14 14 28 0t28 0 28 0 28 0 28 0 28 0" fill="none" stroke="#fff" stroke-width="5"/>
+    <circle cx="50" cy="140" r="4" fill="#fff"/><circle cx="100" cy="142" r="4" fill="#fff"/><circle cx="150" cy="140" r="4" fill="#fff"/>
+    <ellipse cx="100" cy="160" rx="92" ry="9" fill="#5a9be0" opacity=".25"/>
+  </svg>
+</section>
+
+<section>
+  <h2>Reasons I love you</h2>
+  <p class="hint">👆 Tap each card to see why 😍</p>
+  <div class="grid" id="grid"></div>
+</section>
+</main>
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+<footer>
+  <div class="big">If only I could hug you right now</div>
+  <div>Consider this a big hug from your bunso here in Baguio. 🥹</div>
+  <div style="margin-top:14px"><button class="btn" id="loveBtn" style="margin-top:0">👆 Tap to receive a hug from Melapots 🤗</button></div>
+</footer>
+<script>
+(function(){
+  var sky=document.getElementById('sky'),i;
+  for(i=0;i<22;i++){var s=document.createElement('div');s.className='star';s.textContent=i%2?'🐾':'✦';
+    s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.fontSize=(10+Math.random()*16)+'px';s.style.animationDelay=Math.random()*3+'s';sky.appendChild(s);}
+  for(i=0;i<14;i++){var f=document.createElement('div');f.className='fheart';f.textContent=['💙','🩵','💙','🤍'][i%4];
+    f.style.left=(Math.random()*96)+'%';f.style.fontSize=(18+Math.random()*22)+'px';f.style.animationDuration=(10+Math.random()*12)+'s,'+(3+Math.random()*3)+'s';f.style.animationDelay=(-Math.random()*18)+'s,0s';sky.appendChild(f);}
+  var cols=['#6aaae8','#a9d0f5','#6bb3f0','#cfe6fb','#5a9be0'];
+  for(i=0;i<9;i++){var b=document.createElement('div');b.className='balloon';
+    b.style.left=(5+i*11)+'%';b.style.background=cols[i%5];b.style.animationDuration=(14+Math.random()*10)+'s';b.style.animationDelay=(-Math.random()*20)+'s';sky.appendChild(b);}
+  function hearts(n,x,y){
+    for(var k=0;k<n;k++){var h=document.createElement('div');h.className='heart';h.textContent=['💙','🩵','✨','🎈'][k%4];
+      h.style.left=(x+(Math.random()*60-30))+'px';h.style.top=y+'px';h.style.setProperty('--dx',(Math.random()*160-80)+'px');
+      h.style.animationDelay=(Math.random()*.4)+'s';document.body.appendChild(h);
+      (function(el){setTimeout(function(){el.remove()},2400)})(h);}
+  }
+  document.getElementById('openBtn').onclick=function(e){
+    document.getElementById('letter').classList.add('open');this.style.display='none';
+    document.getElementById('letter').scrollIntoView({behavior:'smooth',block:'start'});hearts(10,e.clientX,e.clientY);
+  };
+  var cake=document.getElementById('cake');
+  cake.onclick=function(e){
+    if(cake.classList.contains('out'))return;cake.classList.add('out');
+    document.getElementById('cakeHint').textContent='Your wish is on its way, Mame 💫 We love you!';
+    hearts(14,e.clientX,e.clientY);
+  };
+  var reasons=[
+    ['Your patience with me','Thank you for understanding me, even on my difficult days 🤍'],
+    ['Your hugs','My favorite kind of comfort 🤗'],
+    ['You never stopped believing in me','Not even once 💪'],
+    ['Your cooking and “kumain ka na?”','Love, in its purest form 💕'],
+    ['The way you put us first','I hope someday I can give back even a little of what you gave us 😊'],
+    ['You are my first and forever best friend','Always and always 💋']
+  ];
+  var g=document.getElementById('grid');
+  reasons.forEach(function(r){
+    var d=document.createElement('button');d.className='reason';d.textContent=r[0];var on=false;
+    d.onclick=function(e){on=!on;d.textContent=on?r[1]:r[0];d.classList.toggle('flip',on);if(on)hearts(4,e.clientX,e.clientY);};
+    g.appendChild(d);
+  });
+
+  var PHOTOS=[
+  {src:"img-1.jpg",pos:'50% 40%',cap:'One of My Favorite Hugs',title:'🤍',msg:"I still remember this moment from my debut. Out of all the things that happened that day, moments like this with you are the ones I'll always treasure. I wish I could give you a hug like this again right now. Miss youuu!"},
+  {src:"img-2.jpg",pos:'50% 25%',cap:'My Wish For You',title:'🕯️',msg:"In this photo, ako yung nag-blow ng candle, but today, I want to make a wish for you. I hope you always stay healthy and happy, and that you get to enjoy more of life's little moments. Thank you for everything, Mame. You deserve all the happiness in the world. Happy birthday! 💗"},
+  {src:"img-3.jpg",pos:'50% 55%',cap:'A Proud Moment with You',title:'🌻',msg:"Seeing this photo reminds me how happy I was to have you beside me on one of my biggest milestones. Thank you for being there, Mame, and for everything you did to help me reach this point. I hope I get to share many more achievements with you. Love you!"},
+  {src:"img-4.jpg",pos:'60% 40%',cap:'Just Us Being Us',title:'😝',msg:"HAHAHA this picture is so us 😭 Kahit ang random lang ng mga ginagawa natin, I love moments like this with you. Thank you for always being game sa mga kalokohan kooo. I hope we never run out of reasons to laugh together!"}
+];
+  var polas=document.getElementById('polas'),modal=document.getElementById('modal'),mbox=document.getElementById('mbox');
+  function ph(p,m){return p.src?'<img src="'+p.src+'" alt="'+p.cap+'" onerror="this.outerHTML=\'&#128062;\'" style="'+(m?'height:auto':'object-position:'+p.pos)+'">':'<div style="text-align:center">🐾<br><small style="font-size:.8rem;color:#6f93bd">our photo here</small></div>';}
+  PHOTOS.forEach(function(p){
+    var d=document.createElement('button');d.className='pola';
+    d.innerHTML='<div class="ph">'+ph(p,0)+'</div><div class="cap">'+p.cap+'</div><span class="tap">👆 tap me</span>';
+    d.onclick=function(e){mbox.innerHTML='<div class="ph'+(p.src?' has':'')+'">'+ph(p,1)+'</div><h3>'+p.title+'</h3><p>'+p.msg+'</p><button class="btn" style="margin:0">Mwa 😚</button>';modal.classList.add('show');hearts(8,e.clientX,e.clientY);mbox.querySelector('button').onclick=function(){modal.classList.remove('show')};};
+    polas.appendChild(d);
+  });
+  modal.onclick=function(e){if(e.target===modal)modal.classList.remove('show')};
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting)x.target.classList.add('in')})},{threshold:.15});
+  document.querySelectorAll('main section:not(.hero)').forEach(function(el){el.classList.add('reveal');io.observe(el)});
+   document.getElementById('loveBtn').onclick=function(e){hearts(18,e.clientX,e.clientY);this.textContent="Hug delivered! Hope you felt that! I'm saving a thousand more hugs for when I get home. I love you!";};
+})();
+</script>
+</body>
+</html>
